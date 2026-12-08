@@ -7,7 +7,6 @@
   <link rel="icon" type="image/webp" href="favicon.webp" />
   <link rel="apple-touch-icon" href="favicon.webp" />
   <style>
-
     /* ================= Design Tokens & Reset ================= */
     :root {
       --bg-canvas: #090b0f;
@@ -216,7 +215,7 @@
       background: rgba(255, 255, 255, 0.06);
     }
 
-    /* 右邊：只留一張正方形 PNG，滑鼠移過去跳出來 */
+    /* 右邊正方形主視覺圖 */
     .hero-visual-box {
       min-width: 0;
       display: flex;
@@ -379,32 +378,46 @@
       color: var(--accent-bright);
     }
 
-    /* ================= Footer ================= */
-    footer {
+    /* ================= Responsive Footer ================= */
+    .site-footer {
       border-top: 1px solid var(--line-subtle);
-      padding: 2.25rem 1.75rem;
+      background-color: #090b0e;
+      padding: 2rem 1.75rem;
       margin-top: auto;
     }
 
-    .foot-wrap {
+    .site-footer-inner {
       max-width: var(--max-w);
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-      font-size: 0.84rem;
-      color: var(--ink-muted);
+      gap: 1.25rem;
     }
 
-    .foot-wrap a {
+    .site-footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.84rem;
       color: var(--ink-secondary);
+      text-align: left;
+    }
+
+    .site-footer-left a {
+      color: var(--ink-primary);
       transition: color 0.2s ease;
     }
 
-    .foot-wrap a:hover {
-      color: var(--ink-primary);
+    .site-footer-left a:hover {
+      color: var(--accent-bright);
+    }
+
+    .site-footer-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-shrink: 0;
     }
 
     /* ================= Responsive ================= */
@@ -453,6 +466,27 @@
         grid-template-columns: 1fr;
         gap: 1.35rem;
       }
+
+      .site-footer {
+        padding: 1.75rem 1.15rem;
+      }
+
+      .site-footer-inner {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 0.9rem;
+      }
+
+      .site-footer-left {
+        align-items: center;
+        text-align: center;
+      }
+
+      .site-footer-right {
+        justify-content: center;
+      }
     }
   </style>
 </head>
@@ -490,7 +524,6 @@
         </div>
       </div>
 
-      <!-- 右邊只留一張正方形 PNG 圖檔，自己把 src 改成你的檔名即可 -->
       <div class="hero-visual-box">
         <img class="pop-square-img" src="index_01.webp" alt="Northstar Visual Showcase">
       </div>
@@ -514,15 +547,18 @@
     </section>
   </main>
 
-<footer id="contact">
-    <div class="foot-wrap">
-      <span>&copy; 2026 Northstar Visual Studio. All rights reserved.</span>
-      <span>DMCA &amp; Licensing: <a href="mailto:copyright@yourdomain.com">copyright@yourdomain.com</a></span>
-      <!-- DMCA 保護徽章 -->
-      <a href="//www.dmca.com/Protection/Status.aspx?ID=49be9645-7a46-4baa-ad38-7631b2a4a4c4" title="DMCA.com Protection Status" class="dmca-badge">
-        <img src="https://images.dmca.com/Badges/dmca_protected_sml_120n.png?ID=49be9645-7a46-4baa-ad38-7631b2a4a4c4" alt="DMCA.com Protection Status" />
-      </a>
-      <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"></script>
+  <footer id="contact" class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-left">
+        <span>&copy; 2026 Northstar Visual Studio. All rights reserved.</span>
+        <span>DMCA &amp; Licensing: <a href="mailto:michaeltenorio8@gmail.com">michaeltenorio8@gmail.com</a></span>
+      </div>
+      <div class="site-footer-right">
+        <a href="//www.dmca.com/Protection/Status.aspx?ID=49be9645-7a46-4baa-ad38-7631b2a4a4c4" title="DMCA.com Protection Status" class="dmca-badge">
+          <img src="https://images.dmca.com/Badges/dmca_protected_sml_120e.png?ID=49be9645-7a46-4baa-ad38-7631b2a4a4c4" alt="DMCA.com Protection Status" />
+        </a>
+        <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"></script>
+      </div>
     </div>
   </footer>
 
