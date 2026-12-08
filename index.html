@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Northstar Visual Studio | Digital &amp; Brand Portfolio</title>
+  <link rel="icon" type="image/webp" href="favicon.webp" />
+  <link rel="apple-touch-icon" href="favicon.webp" />
+  <style>
+
+    /* ================= Design Tokens & Reset ================= */
+    :root {
+      --bg-canvas: #090b0f;
+      --bg-surface: #11151c;
+      --bg-surface-hover: #171c26;
+      --ink-primary: #f6f8fb;
+      --ink-secondary: #98a2b3;
+      --ink-muted: #667085;
+      --accent: #3b82f6;
+      --accent-bright: #60a5fa;
+      --line-subtle: rgba(255, 255, 255, 0.08);
+      --line-hover: rgba(255, 255, 255, 0.18);
+      --max-w: 1180px;
+      --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* ================= Header ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 11, 15, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .nav-wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 1.05rem 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-logo {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ink-primary);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 2.25rem;
+      list-style: none;
+    }
+
+    .nav-menu a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+      transition: color 0.25s var(--ease-out);
+    }
+
+    .nav-menu a:hover {
+      color: var(--ink-primary);
+    }
+
+    /* ================= Main Layout ================= */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.75rem;
+    }
+
+    /* ================= Hero Section ================= */
+    .hero {
+      padding: 5rem 0 4.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 3rem;
+      align-items: center;
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      margin-bottom: 1.5rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.35rem, 4.4vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(120deg, #ffffff 15%, #98a2b3 85%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      color: var(--ink-secondary);
+      max-width: 500px;
+      margin-bottom: 2.25rem;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-solid {
+      padding: 0.85rem 1.65rem;
+      border-radius: 999px;
+      background: var(--ink-primary);
+      color: var(--bg-canvas);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      transition: transform 0.25s var(--ease-out), opacity 0.25s var(--ease-out);
+    }
+
+    .btn-solid:hover {
+      transform: translateY(-2px);
+      opacity: 0.92;
+    }
+
+    .btn-ghost {
+      padding: 0.85rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid var(--line-subtle);
+      color: var(--ink-primary);
+      font-size: 0.88rem;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.02);
+      transition: border-color 0.25s var(--ease-out), background 0.25s var(--ease-out);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--line-hover);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* 右邊：只留一張正方形 PNG，滑鼠移過去跳出來 */
+    .hero-visual-box {
+      min-width: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .pop-square-img {
+      width: 100%;
+      max-width: 420px;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      border-radius: 24px;
+      filter: drop-shadow(0 18px 32px rgba(0, 0, 0, 0.65));
+      transition: transform 0.42s var(--ease-pop), filter 0.42s var(--ease-out);
+      cursor: pointer;
+    }
+
+    .pop-square-img:hover {
+      transform: translateY(-14px) scale(1.06);
+      filter: drop-shadow(0 28px 48px rgba(255, 255, 255, 0.16));
+    }
+
+    /* ================= Portfolio Showcase ================= */
+    .works {
+      padding: 4.5rem 0 5rem;
+    }
+
+    .works-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-bottom: 2.75rem;
+      flex-wrap: wrap;
+    }
+
+    .works-top h2 {
+      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .works-top p {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      margin-top: 0.25rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.4rem;
+      padding: 0.25rem;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-subtle);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.45rem 1.05rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s var(--ease-out);
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--ink-primary);
+      color: var(--bg-canvas);
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+    }
+
+    .work-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+      border: 1px solid var(--line-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s var(--ease-out), border-color 0.35s var(--ease-out), background 0.35s var(--ease-out);
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--line-hover);
+      background: var(--bg-surface-hover);
+    }
+
+    .work-thumb {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s var(--ease-out);
+    }
+
+    .work-card:hover .work-thumb img {
+      transform: scale(1.05);
+    }
+
+    .work-body {
+      padding: 1.35rem 1.45rem 1.45rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .work-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      margin-bottom: 0.45rem;
+    }
+
+    .work-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+    }
+
+    .work-desc {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      margin-bottom: 1.35rem;
+      flex: 1;
+    }
+
+    .work-cta {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: gap 0.25s var(--ease-out), color 0.25s var(--ease-out);
+    }
+
+    .work-card:hover .work-cta {
+      gap: 0.65rem;
+      color: var(--accent-bright);
+    }
+
+    /* ================= Footer ================= */
+    footer {
+      border-top: 1px solid var(--line-subtle);
+      padding: 2.25rem 1.75rem;
+      margin-top: auto;
+    }
+
+    .foot-wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .foot-wrap a {
+      color: var(--ink-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .foot-wrap a:hover {
+      color: var(--ink-primary);
+    }
+
+    /* ================= Responsive ================= */
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding: 3.75rem 0 3.5rem;
+      }
+
+      .hero p {
+        max-width: 100%;
+      }
+
+      .pop-square-img {
+        max-width: 340px;
+      }
+
+      .works-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-wrap {
+        padding: 0.9rem 1.15rem;
+      }
+
+      .nav-menu {
+        gap: 1.25rem;
+      }
+
+      main {
+        padding: 0 1.15rem;
+      }
+
+      .hero {
+        padding: 2.75rem 0 2.75rem;
+      }
+
+      .pop-square-img {
+        max-width: 280px;
+      }
+
+      .works-grid {
+        grid-template-columns: 1fr;
+        gap: 1.35rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-wrap">
+      <a href="./" class="brand-logo">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>NORTHSTAR</span>
+      </a>
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="me/about.html">About</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="about" class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Visual Direction &amp; UI Craft</div>
+        <h1>Original Visuals.<br><em>Built to Stand Out.</em></h1>
+        <p>
+          Independent design studio crafting campaign key visuals, promotional banners, and clean front-end layouts with layered master files preserved.
+        </p>
+        <div class="actions">
+          <a href="#portfolio" class="btn-solid">Explore Works</a>
+          <a href="me/about.html" class="btn-ghost">Copyright &amp; Inquiries</a>
+        </div>
+      </div>
+
+      <!-- 右邊只留一張正方形 PNG 圖檔，自己把 src 改成你的檔名即可 -->
+      <div class="hero-visual-box">
+        <img class="pop-square-img" src="index_01.webp" alt="Northstar Visual Showcase">
+      </div>
+    </section>
+
+    <!-- Portfolio Grid -->
+    <section id="portfolio" class="works">
+      <div class="works-top">
+        <div>
+          <h2>Selected Works</h2>
+          <p>Curated campaign visuals and responsive layout systems.</p>
+        </div>
+        <div class="tabs" id="filterTabs">
+          <button type="button" class="tab-btn active" data-filter="all">All</button>
+          <button type="button" class="tab-btn" data-filter="ae888">AE888</button>
+          <button type="button" class="tab-btn" data-filter="st666">ST666</button>
+        </div>
+      </div>
+
+      <div class="works-grid" id="portfolioGrid"></div>
+    </section>
+  </main>
+
+<footer id="contact">
+    <div class="foot-wrap">
+      <span>&copy; 2026 Northstar Visual Studio. All rights reserved.</span>
+      <span>DMCA &amp; Licensing: <a href="mailto:copyright@yourdomain.com">copyright@yourdomain.com</a></span>
+      <!-- DMCA 保護徽章 -->
+      <a href="//www.dmca.com/Protection/Status.aspx?ID=49be9645-7a46-4baa-ad38-7631b2a4a4c4" title="DMCA.com Protection Status" class="dmca-badge">
+        <img src="https://images.dmca.com/Badges/dmca_protected_sml_120n.png?ID=49be9645-7a46-4baa-ad38-7631b2a4a4c4" alt="DMCA.com Protection Status" />
+      </a>
+      <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"></script>
+    </div>
+  </footer>
+
+  <script>
+    const portfolioData = [
+      {
+        title: "AE888 01",
+        category: "ae888",
+        categoryLabel: "AE888",
+        description: "Original promotional banner and campaign key visual layout with layered source files.",
+        image: "AE01.webp",
+        url: "ae01/wkae01.html"
+      },
+      {
+        title: "AE888 02",
+        category: "ae888",
+        categoryLabel: "AE888",
+        description: "High-contrast digital display banner designed for multi-format placements.",
+        image: "AE02.webp",
+        url: "ae02/wkae02.html"
+      },
+      {
+        title: "AE888 03",
+        category: "ae888",
+        categoryLabel: "AE888",
+        description: "Mobile-first web interface layout structured for clear visual hierarchy and speed.",
+        image: "AE03.webp",
+        url: "ae03/wkae03.html"
+      },
+      {
+        title: "ST666 01",
+        category: "st666",
+        categoryLabel: "ST666",
+        description: "Original promotional banner and campaign key visual layout with layered source files.",
+        image: "ST01.webp",
+        url: "st01/wkae04.html"
+      },
+      {
+        title: "ST666 02",
+        category: "st666",
+        categoryLabel: "ST666",
+        description: "Custom typography and visual composition created as an original studio asset.",
+        image: "ST02.webp",
+        url: "st02/wkae05.html"
+      }
+    ];
+
+    const grid = document.getElementById("portfolioGrid");
+    const filterBtns = document.querySelectorAll(".tab-btn");
+
+    function renderPortfolio(filter = "all") {
+      grid.innerHTML = "";
+      const list = filter === "all"
+        ? portfolioData
+        : portfolioData.filter(item => item.category === filter);
+
+      list.forEach(item => {
+        const card = document.createElement("article");
+        card.className = "work-card";
+        card.innerHTML = `
+          <a href="${item.url}" class="work-thumb">
+            <img src="${item.image}" alt="${item.title}" loading="lazy">
+          </a>
+          <div class="work-body">
+            <span class="work-tag">${item.categoryLabel}</span>
+            <h3 class="work-title"><a href="${item.url}">${item.title}</a></h3>
+            <p class="work-desc">${item.description}</p>
+            <a href="${item.url}" class="work-cta">View Case &rarr;</a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderPortfolio(btn.dataset.filter);
+      });
+    });
+
+    renderPortfolio();
+  </script>
+</body>
+</html>

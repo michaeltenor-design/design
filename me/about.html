@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About &amp; Copyright | NORTHSTAR.</title>
+  <link rel="icon" type="image/webp" href="../favicon.webp" />
+  <link rel="apple-touch-icon" href="../favicon.webp" />
+  <style>
+    :root {
+      --bg-color: #0f1115;
+      --surface-color: #161920;
+      --surface-elevated: #1c202a;
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --accent-color: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --border-color: #2a303d;
+      --max-width: 980px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      line-height: 1.75;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(15, 17, 21, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      color: var(--accent-color);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a {
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Main Layout */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 3rem auto 4.5rem;
+      padding: 0 1.5rem;
+    }
+
+    .hero-block {
+      background: linear-gradient(145deg, rgba(59, 130, 246, 0.12), rgba(22, 25, 32, 0.95) 55%);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 2.25rem 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--accent-hover);
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.32);
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.65rem);
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 0.9rem;
+    }
+
+    .lead {
+      font-size: 1.04rem;
+      color: #d1d5db;
+      max-width: 760px;
+    }
+
+    /* 3-Column Capabilities Grid */
+    .section-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent-hover);
+      margin-bottom: 0.9rem;
+    }
+
+    .capabilities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+
+    .cap-card {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.45rem;
+      transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    }
+
+    .cap-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-hover);
+      background: var(--surface-elevated);
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      color: var(--accent-hover);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .icon-box svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .cap-card h2 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      color: #fff;
+    }
+
+    .cap-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* Copyright & DMCA Section */
+    .legal-stack {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .info-card {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid var(--accent-color);
+      border-radius: 14px;
+      padding: 1.5rem 1.6rem;
+    }
+
+    .info-header {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .info-header svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      stroke: var(--accent-hover);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .info-card h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .info-card p {
+      color: #d1d5db;
+      font-size: 0.95rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .info-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bullet-list {
+      margin-top: 0.5rem;
+      padding-left: 1.25rem;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .bullet-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .mail-link {
+      color: var(--accent-hover);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Responsive Footer（電腦版一左一右、手機版置中並排） */
+    .site-footer {
+      border-top: 1px solid var(--border-color);
+      background-color: #090b0e;
+      padding: 2rem 1.5rem;
+      margin-top: auto;
+    }
+
+    .site-footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .site-footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      text-align: left;
+    }
+
+    .site-footer-left a {
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .site-footer-left a:hover {
+      color: var(--accent-hover);
+    }
+
+    .site-footer-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .site-footer-inner {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 0.9rem;
+      }
+
+      .site-footer-left {
+        align-items: center;
+        text-align: center;
+      }
+
+      .site-footer-right {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <a href="../" class="logo">NORTHSTAR<span>.</span></a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="../">Portfolio</a></li>
+          <li><a href="about.html" class="active">About &amp; Copyright</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-block">
+      <span class="tag">STUDIO PROFILE · COPYRIGHT &amp; DMCA</span>
+      <h1>About Northstar Visual Studio</h1>
+      <p class="lead">
+        An independent visual design studio focused on promotional banner systems, campaign key visuals, and responsive digital assets. Every published piece is produced as an original work with source documentation maintained for copyright verification.
+      </p>
+    </section>
+
+    <div class="section-label">Core Workflow &amp; Standards</div>
+    <section class="capabilities-grid">
+      <!-- 1. 各項設計 -->
+      <article class="cap-card">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+            <path d="M2 2l7.586 7.586"></path>
+            <circle cx="11" cy="11" r="2"></circle>
+          </svg>
+        </div>
+        <h2>Multi-Format Design</h2>
+        <p>
+          End-to-end visual production covering wide promotional banners, campaign key visuals, typography hierarchy, and multi-size layout adaptations.
+        </p>
+      </article>
+
+      <!-- 2. 快速出圖 -->
+      <article class="cap-card">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <h2>Rapid Turnaround</h2>
+        <p>
+          Streamlined batch templates and asset pipelines enabling fast production, batch variations, and lightweight WebP delivery without sacrificing visual polish.
+        </p>
+      </article>
+
+      <!-- 3. 一對一客服 -->
+      <article class="cap-card">
+        <div class="icon-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            <path d="M8 10h8"></path>
+            <path d="M8 14h5"></path>
+          </svg>
+        </div>
+        <h2>1-on-1 Dedicated Support</h2>
+        <p>
+          Direct one-on-one communication for specification alignment, revision rounds, batch delivery checks, and rights or licensing inquiries.
+        </p>
+      </article>
+    </section>
+
+    <div class="section-label">Authorship Proof &amp; Legal Notice</div>
+    <section class="legal-stack">
+      <article class="info-card">
+        <div class="info-header">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <h2>Original Creation &amp; Source Archive</h2>
+        </div>
+        <p>
+          All visual artworks, promotional banners, and layout compositions published on this site are original creations of Northstar Visual Studio.
+        </p>
+        <ul class="bullet-list">
+          <li>Layered working files, design drafts, and batch asset records are retained on file.</li>
+          <li>Batch release history and repository timestamps support authorship verification during copyright or DMCA review.</li>
+        </ul>
+      </article>
+
+      <article class="info-card">
+        <div class="info-header">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <h2>Copyright &amp; DMCA Policy</h2>
+        </div>
+        <p>
+          Copyright in all designs, visual arrangements, and graphic elements displayed across this portfolio belongs to Northstar Visual Studio unless otherwise noted. Unauthorized copying, reproduction, redistribution, hotlinking, or commercial reuse without prior written authorization is strictly prohibited.
+        </p>
+        <p>
+          If you identify unauthorized use of our original visual assets, or if you wish to submit a good-faith copyright or DMCA notice, please contact our designated desk below with the infringing URLs and supporting details.
+        </p>
+      </article>
+
+      <article class="info-card">
+        <div class="info-header">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <h2>Copyright &amp; DMCA Contact</h2>
+        </div>
+        <p>
+          For copyright verification, licensing requests, or DMCA inquiries, contact:
+          <a class="mail-link" href="mailto:michaeltenorio8@gmail.com">michaeltenorio8@gmail.com</a>
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-left">
+        <span>&copy; 2026 Northstar Visual Studio. All rights reserved.</span>
+        <span>DMCA &amp; Licensing: <a href="mailto:michaeltenorio8@gmail.com">michaeltenorio8@gmail.com</a></span>
+      </div>
+      <div class="site-footer-right">
+        <a href="//www.dmca.com/Protection/Status.aspx?ID=49be9645-7a46-4baa-ad38-7631b2a4a4c4" title="DMCA.com Protection Status" class="dmca-badge">
+          <img src="https://images.dmca.com/Badges/dmca_protected_sml_120n.png?ID=49be9645-7a46-4baa-ad38-7631b2a4a4c4" alt="DMCA.com Protection Status" />
+        </a>
+        <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"></script>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

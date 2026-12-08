@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batch AE02 — Promotional Banners | NORTHSTAR.</title>
+  <link rel="icon" type="image/webp" href="../favicon.webp" />
+  <link rel="apple-touch-icon" href="../favicon.webp" />
+  <style>
+    /* Featured 3-Banner Carousel */
+    .featured-carousel {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 1rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+
+    .carousel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .carousel-tag {
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .carousel-stage {
+      width: 100%;
+      aspect-ratio: 16 / 5;
+      border-radius: 13px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: #101218;
+      cursor: pointer;
+    }
+
+    .carousel-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease, opacity 0.25s ease;
+    }
+
+    .carousel-stage:hover img {
+      transform: scale(1.03);
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.8rem;
+    }
+
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: #374151;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .carousel-dot.active {
+      width: 24px;
+      background: var(--accent);
+    }
+
+    :root {
+      --bg: #0f1115;
+      --card: #171a22;
+      --card-hover: #1e2330;
+      --border: #2a3040;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --pink-glow: rgba(244, 114, 182, 0.28);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 17, 21, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0.95rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      transition: transform 0.2s ease;
+    }
+
+    .logo:hover {
+      transform: scale(1.03);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .back-link {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding: 0.35rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .back-link:hover {
+      color: #fff;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Blog Article Container */
+    .article {
+      max-width: 1040px;
+      margin: 2.5rem auto 4rem;
+      padding: 0 1.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(96, 165, 250, 0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.8rem;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .intro-note {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      color: #d1d5db;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Category Section */
+    .group-section {
+      margin-bottom: 3rem;
+    }
+
+    .group-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.6rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .group-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .group-count {
+      font-size: 0.8rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .group-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Cute Interactive Banner Grid */
+    .banner-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .banner-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 0.75rem;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease,
+                  background-color 0.25s ease;
+      cursor: pointer;
+    }
+
+    .banner-card:hover {
+      transform: translateY(-5px);
+      background: var(--card-hover);
+      border-color: #93c5fd;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35), 0 0 0 4px var(--pink-glow);
+    }
+
+    .img-frame {
+      width: 100%;
+      aspect-ratio: 16 / 5;
+      border-radius: 11px;
+      overflow: hidden;
+      background: #101218;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .banner-card:hover .img-frame img {
+      transform: scale(1.07);
+    }
+
+    .banner-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.65rem;
+      padding: 0 0.2rem;
+      font-size: 0.85rem;
+      color: #d1d5db;
+    }
+
+    .banner-code {
+      font-weight: 700;
+      color: #f9fafb;
+    }
+
+    .zoom-hint {
+      font-size: 0.75rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+    }
+
+    /* Lightbox Modal for Zooming */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 10, 14, 0.88);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 200;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-box {
+      position: relative;
+      max-width: 960px;
+      width: 100%;
+      background: var(--card);
+      border: 2px solid var(--accent);
+      border-radius: 18px;
+      padding: 1rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .lightbox-box img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.85rem;
+      color: #e5e7eb;
+      font-size: 0.9rem;
+    }
+
+    .close-btn {
+      background: var(--accent);
+      color: #0b0d12;
+      border: none;
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+/* ================= Responsive Footer ================= */
+.site-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #090b0e;
+  padding: 2rem 1.5rem;
+  margin-top: auto;
+}
+
+.site-footer-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.site-footer-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: #9aa3b2;
+  text-align: left;
+}
+
+.site-footer-left a {
+  color: #f5f7fa;
+  text-decoration: none;
+}
+
+.site-footer-left a:hover {
+  color: #60a5fa;
+}
+
+.site-footer-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+/* 手機版：置中並排 */
+@media (max-width: 640px) {
+  .site-footer-inner {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 0.9rem;
+  }
+
+  .site-footer-left {
+    align-items: center;
+    text-align: center;
+  }
+
+  .site-footer-right {
+    justify-content: center;
+  }
+}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <!-- 點擊 LOGO 跳轉回主頁 -->
+      <a href="../" class="logo">NORTHSTAR<span>.</span></a>
+      <a href="../" class="back-link">&larr; Back to Portfolio</a>
+    </div>
+  </header>
+
+  <main class="article">
+    <span class="badge">BANNER COLLECTION · AE02</span>
+    <h1>Promotional Banner Showcase — Batch AE02</h1>
+    <div class="meta">Updated: Dec 2026 · 10 Original Banner Assets · Layered Source Files Archived</div>
+
+    <div class="intro-note">
+      A curated gallery of horizontal promotional banners organized into three layout groups. Hover over any card for a gentle lift and zoom preview, or click any banner to inspect it at full width.
+    </div>
+
+<!-- 輪播 Banner 區（精選 2 張：ae02-01、ae02-05） -->
+    <section class="featured-carousel" aria-label="Featured Banners">
+      <div class="carousel-top">
+        <span class="carousel-tag">FEATURED HIGHLIGHTS</span>
+        <span id="carouselLabel">ae02-01</span>
+      </div>
+      <div class="carousel-stage" id="carouselStage">
+        <img id="carouselImg" src="ae02-01.webp" alt="ae02-01 Featured Banner" />
+      </div>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </section>
+
+    <!-- 分類 1：主視覺排版 - 第一版（紅配金設計） -->
+    <section class="group-section">
+      <div class="group-header">
+        <h2 class="group-title">01 · Key Visual Layout — Edition I</h2>
+        <span class="group-count">5 Banners</span>
+      </div>
+      <p class="group-desc">
+        Crimson &amp; Gold Design — Bold red-and-gold visual hierarchy pairing focal characters with high-contrast promotional typography.
+      </p>
+      <div class="banner-grid">
+        <div class="banner-card" onclick="openLightbox('ae02-01.webp', 'ae02-01')">
+          <div class="img-frame"><img src="ae02-01.webp" alt="ae02-01" loading="lazy" /></div>
+          <div class="banner-caption"><span class="banner-code">ae02-01</span><span class="zoom-hint">Zoom +</span></div>
+        </div>
+        <div class="banner-card" onclick="openLightbox('ae02-02.webp', 'ae02-02')">
+          <div class="img-frame"><img src="ae02-02.webp" alt="ae02-02" loading="lazy" /></div>
+          <div class="banner-caption"><span class="banner-code">ae02-02</span><span class="zoom-hint">Zoom +</span></div>
+        </div>
+        <div class="banner-card" onclick="openLightbox('ae02-03.webp', 'ae02-03')">
+          <div class="img-frame"><img src="ae02-03.webp" alt="ae02-03" loading="lazy" /></div>
+          <div class="banner-caption"><span class="banner-code">ae02-03</span><span class="zoom-hint">Zoom +</span></div>
+        </div>
+        <div class="banner-card" onclick="openLightbox('ae02-04.webp', 'ae02-04')">
+          <div class="img-frame"><img src="ae02-04.webp" alt="ae02-04" loading="lazy" /></div>
+          <div class="banner-caption"><span class="banner-code">ae02-04</span><span class="zoom-hint">Zoom +</span></div>
+        </div>
+        <div class="banner-card" onclick="openLightbox('ae02-05.webp', 'ae02-05')">
+          <div class="img-frame"><img src="ae02-05.webp" alt="ae02-05" loading="lazy" /></div>
+          <div class="banner-caption"><span class="banner-code">ae02-05</span><span class="zoom-hint">Zoom +</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 分類 2：主視覺排版 - 第二版（紅金簡約設計） -->
+    <section class="group-section">
+      <div class="group-header">
+        <h2 class="group-title">02 · Key Visual Layout — Edition II</h2>
+        <span class="group-count">5 Banners</span>
+      </div>
+      <p class="group-desc">
+        Minimalist Red &amp; Gold Design — Streamlined framing, balanced negative space, and crisp typographic contrast for clear campaign delivery.
+      </p>
+      <div class="banner-grid">
+        <div class="banner-card" onclick="openLightbox('ae02-06.webp', 'ae02-06')">
+          <div class="img-frame"><img src="ae02-06.webp" alt="ae02-06" loading="lazy" /></div>
+          <div class="banner-caption"><span class="banner-code">ae02-06</span><span class="zoom-hint">Zoom +</span></div>
+        </div>
+        <div class="banner-card" onclick="openLightbox('ae02-07.webp', 'ae02-07')">
+          <div class="img-frame"><img src="ae02-07.webp" alt="ae02-07" loading="lazy" /></div>
+          <div class="banner-caption"><span class="banner-code">ae02-07</span><span class="zoom-hint">Zoom +</span></div>
+        </div>
+        <div class="banner-card" onclick="openLightbox('ae02-08.webp', 'ae02-08')">
+          <div class="img-frame"><img src="ae02-08.webp" alt="ae02-08" loading="lazy" /></div>
+          <div class="banner-caption"><span class="banner-code">ae02-08</span><span class="zoom-hint">Zoom +</span></div>
+        </div>
+        <div class="banner-card" onclick="openLightbox('ae02-09.webp', 'ae02-09')">
+          <div class="img-frame"><img src="ae02-09.webp" alt="ae02-09" loading="lazy" /></div>
+          <div class="banner-caption"><span class="banner-code">ae02-09</span><span class="zoom-hint">Zoom +</span></div>
+        </div>
+        <div class="banner-card" onclick="openLightbox('ae02-10.webp', 'ae02-10')">
+          <div class="img-frame"><img src="ae02-10.webp" alt="ae02-10" loading="lazy" /></div>
+          <div class="banner-caption"><span class="banner-code">ae02-10</span><span class="zoom-hint">Zoom +</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- 燈箱放大預覽 -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-box" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-bar">
+        <span id="lightboxCaption"></span>
+        <button class="close-btn" onclick="hideLightbox()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openLightbox(src, label) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxCaption").textContent = "Asset: " + label;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function hideLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === "lightbox") hideLightbox();
+    }
+
+    // 任選 3 張你要輪播的 Banner（可自行改成 ae02-02.webp、ae02-06.webp 等）
+    const featuredBanners = [
+      { src: "ae02-01.webp", label: "ae02-01" },
+      { src: "ae02-04.webp", label: "ae02-04" },
+      { src: "ae02-08.webp", label: "ae02-08" }
+    ];
+
+    let currentSlide = Math.floor(Math.random() * featuredBanners.length);
+    const carouselImg = document.getElementById("carouselImg");
+    const carouselLabel = document.getElementById("carouselLabel");
+    const carouselStage = document.getElementById("carouselStage");
+    const carouselDots = document.getElementById("carouselDots");
+
+    function renderSlide(index) {
+      currentSlide = (index + featuredBanners.length) % featuredBanners.length;
+      const item = featuredBanners[currentSlide];
+      carouselImg.src = item.src;
+      carouselImg.alt = item.label;
+      carouselLabel.textContent = item.label;
+
+      document.querySelectorAll(".carousel-dot").forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === currentSlide);
+      });
+    }
+
+    featuredBanners.forEach((_, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "carousel-dot";
+      btn.setAttribute("aria-label", "Slide " + (idx + 1));
+      btn.addEventListener("click", () => renderSlide(idx));
+      carouselDots.appendChild(btn);
+    });
+
+    carouselStage.addEventListener("click", () => {
+      const item = featuredBanners[currentSlide];
+      if (typeof openLightbox === "function") {
+        openLightbox(item.src, item.label);
+      }
+    });
+
+    renderSlide(currentSlide);
+    setInterval(() => {
+      renderSlide(currentSlide + 1);
+    }, 3500);
+  </script>
+    <!-- DMCA 保護徽章 -->
+<footer id="contact" class="site-footer">
+  <div class="site-footer-inner">
+    <div class="site-footer-left">
+    <span>Contact: <a href="michaeltenorio8@gmail.com">copyright@yourdomain.com</a></span>
+    </div>
+    <div class="site-footer-right">
+      <a href="//www.dmca.com/Protection/Status.aspx?ID=49be9645-7a46-4baa-ad38-7631b2a4a4c4" title="DMCA.com Protection Status" class="dmca-badge">
+        <img src="https://images.dmca.com/Badges/dmca_protected_sml_120n.png?ID=49be9645-7a46-4baa-ad38-7631b2a4a4c4" alt="DMCA.com Protection Status" />
+      </a>
+      <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"></script>
+    </div>
+  </div>
+  </footer>
+
+</body>
+</html>
