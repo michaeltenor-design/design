@@ -101,6 +101,9 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.75;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
     a {
@@ -159,6 +162,8 @@
 
     /* Blog Article Container */
     .article {
+      flex: 1;
+      width: 100%;
       max-width: 1040px;
       margin: 2.5rem auto 4rem;
       padding: 0 1.5rem;
@@ -363,67 +368,68 @@
       border-radius: 999px;
       cursor: pointer;
     }
+
     /* ================= Responsive Footer ================= */
-.site-footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background-color: #090b0e;
-  padding: 2rem 1.5rem;
-  margin-top: auto;
-}
+    .site-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background-color: #090b0e;
+      padding: 2rem 1.5rem;
+      margin-top: auto;
+    }
 
-.site-footer-inner {
-  max-width: 1140px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.25rem;
-}
+    .site-footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
 
-.site-footer-left {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  font-size: 0.85rem;
-  color: #9aa3b2;
-  text-align: left;
-}
+    .site-footer-left {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      font-size: 0.85rem;
+      color: #9ca3af;
+      text-align: left;
+    }
 
-.site-footer-left a {
-  color: #f5f7fa;
-  text-decoration: none;
-}
+    .site-footer-left a {
+      color: #f3f4f6;
+      text-decoration: none;
+    }
 
-.site-footer-left a:hover {
-  color: #60a5fa;
-}
+    .site-footer-left a:hover {
+      color: #60a5fa;
+    }
 
-.site-footer-right {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-shrink: 0;
-}
+    .site-footer-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
 
-/* 手機版：置中並排 */
-@media (max-width: 640px) {
-  .site-footer-inner {
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    gap: 0.9rem;
-  }
+    /* 手機版：置中並排 */
+    @media (max-width: 640px) {
+      .site-footer-inner {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 0.9rem;
+      }
 
-  .site-footer-left {
-    align-items: center;
-    text-align: center;
-  }
+      .site-footer-left {
+        align-items: center;
+        text-align: center;
+      }
 
-  .site-footer-right {
-    justify-content: center;
-  }
-}
+      .site-footer-right {
+        justify-content: center;
+      }
+    }
   </style>
 </head>
 <body>
@@ -531,6 +537,22 @@
     </div>
   </div>
 
+  <!-- DMCA 保護徽章 -->
+  <footer id="contact" class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-left">
+        <span>&copy; 2026 Northstar Visual Studio. All rights reserved.</span>
+        <span>DMCA &amp; Licensing: <a href="mailto:michaeltenorio8@gmail.com">michaeltenorio8@gmail.com</a></span>
+      </div>
+      <div class="site-footer-right">
+        <a href="//www.dmca.com/Protection/Status.aspx?ID=49be9645-7a46-4baa-ad38-7631b2a4a4c4" title="DMCA.com Protection Status" class="dmca-badge">
+          <img src="https://images.dmca.com/Badges/dmca_protected_sml_120e.png?ID=49be9645-7a46-4baa-ad38-7631b2a4a4c4" alt="DMCA.com Protection Status" />
+        </a>
+        <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"></script>
+      </div>
+    </div>
+  </footer>
+
   <script>
     function openLightbox(src, label) {
       document.getElementById("lightboxImg").src = src;
@@ -592,20 +614,5 @@
       renderSlide(currentSlide + 1);
     }, 3500);
   </script>
-    <!-- DMCA 保護徽章 -->
-<footer id="contact" class="site-footer">
-  <div class="site-footer-inner">
-    <div class="site-footer-left">
-    <span>Contact: <a href="michaeltenorio8@gmail.com">copyright@yourdomain.com</a></span>
-    </div>
-    <div class="site-footer-right">
-      <a href="//www.dmca.com/Protection/Status.aspx?ID=49be9645-7a46-4baa-ad38-7631b2a4a4c4" title="DMCA.com Protection Status" class="dmca-badge">
-        <img src="https://images.dmca.com/Badges/dmca_protected_sml_120n.png?ID=49be9645-7a46-4baa-ad38-7631b2a4a4c4" alt="DMCA.com Protection Status" />
-      </a>
-      <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"></script>
-    </div>
-  </div>
-  </footer>
-  
 </body>
 </html>
